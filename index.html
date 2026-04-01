@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://kit.fontawesome.com/c3a3de4db4.js" crossorigin="anonymous"></script>
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #FFF6F6;
+        }
+        #app{
+            border: 1px solid black;
+            border-radius: 10px;
+            width: 600px;
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+            box-shadow: 10px 10px 0 black;
+            background-color: #8CC7C4;
+            overflow: auto;
+        }
+        #input-componet{
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        #unos{
+            width: 300px;
+            height: 50px;
+            border-radius: 10px;
+        }
+        #dodaj{
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px ;
+            background-color: #aee8e6;
+            cursor: pointer;
+            box-shadow: 2px 3px 0 black;
+        }
+        #dodaj:hover{
+            transform: translateY(-2px);
+            box-shadow: 4px 4px 0 black;
+        }
+        #lista li{
+            width: 400px;
+            border: 1px solid black;
+            list-style: none;
+            padding: 10px;
+            border-radius: 10px;
+            background-color: #2C687B;
+            color: white;
+            font-size: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+        #lista li:hover{
+            transform: translateY(-2px);
+        }
+        #lista{
+            display: flex;
+            flex-direction: column;
+            gap:10px;
+        }
+        #lista li button{
+            background: none;
+            border: none;
+            cursor: pointer;
+            gap: 10px;
+            color: #FFF6F6;
+            font-size: 25px;
+
+        }
+    </style>
+</head>
+<body>
+     <div id="app">
+
+        <div id="input-componet">
+            <input type="text"id="unos">
+     <button id="dodaj">Dodaj</button>
+        </div>
+
+
+         <div id="list-componet">
+            <ul id="lista">
+
+            </ul>
+         </div>
+     
+     </div>
+     <script>
+        const dugme =document.getElementById("dodaj");
+        dugme.addEventListener("click",dodajStavku);
+        function dodajStavku()
+        {
+            const input =document.getElementById("unos");
+            let tekst = input.value;
+            if(tekst === ""){
+                alert("Morate uneti stavku");
+                return;
+            }
+
+            var lista =document.getElementById("lista");
+            let  stavka =document.createElement("li");
+            stavka.textContent = tekst;
+            lista.appendChild(stavka);
+
+            let dugmici =document.createElement("div");
+            let reseno = document.createElement("button");
+          reseno.innerHTML=`<i class="fa-solid fa-flag-checkered"></i>`
+          let nijeReseno=document.createElement("button");
+          nijeReseno.innerHTML =`<i class="fa-solid fa-xmark"></i>`
+
+          dugmici.append(reseno);
+          dugme.append(nijeReseno);
+
+          stavka.append(dugmici);
+
+          reseno.addEventListener("click", function(){
+            stavka.style.textDecoration= "line-through";
+        });
+        nijeReseno.addEventListener("click", function(){
+            stavka.style.backgroundColor = "#DB1A1A"
+        })
+        }
+        
+     </script>
+
+</body>
+</html>
